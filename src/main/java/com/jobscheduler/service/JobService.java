@@ -4,6 +4,8 @@ import com.jobscheduler.dto.CreateJobRequest;
 import com.jobscheduler.dto.JobResponse;
 import com.jobscheduler.model.Job;
 import com.jobscheduler.repository.JobRepository;
+import java.util.ArrayList;
+import java.util.List;
 
 public class JobService {
     private final JobRepository repository;
@@ -30,5 +32,13 @@ public class JobService {
 
     private JobResponse toResponse(Job job) {
         return new JobResponse(job.getId(), job.getStatus(), job.getTries());
+    }
+
+    public List<JobResponse> getAll() {
+        List<JobResponse> responses = new ArrayList<>();
+        for (Job job : repository.findAll()) {
+            responses.add(toResponse(job));
+        }
+        return responses;
     }
 }
