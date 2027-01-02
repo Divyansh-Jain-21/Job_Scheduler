@@ -13,11 +13,16 @@ public class Main {
         JobController controller =
                 new JobController(new JobService(new JobRepository()));
 
-        JobResponse created = controller.createJob(new CreateJobRequest(
+        controller.createJob(new CreateJobRequest(
                 JobType.REMINDER, "Call Rahul",
                 LocalDateTime.now().plusHours(4)));
 
-        System.out.println(created);
-        System.out.println(controller.getJob(created.id()));
+        controller.createJob(new CreateJobRequest(
+                JobType.EMAIL, "Send report to Priya",
+                LocalDateTime.now().plusHours(5)));
+
+        for (JobResponse job : controller.getJobs()) {
+            System.out.println(job);
+        }
     }
 }

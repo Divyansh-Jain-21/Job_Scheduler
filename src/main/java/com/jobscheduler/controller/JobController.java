@@ -3,6 +3,7 @@ package com.jobscheduler.controller;
 import com.jobscheduler.dto.CreateJobRequest;
 import com.jobscheduler.dto.JobResponse;
 import com.jobscheduler.service.JobService;
+import java.util.List;
 
 public class JobController {
     private final JobService service;
@@ -17,5 +18,9 @@ public class JobController {
 
     public JobResponse getJob(int id) {
         return service.get(id);
+    }
+
+    public List<JobResponse> getJobs() {
+        return service.getAll();
     }
 }
